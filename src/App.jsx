@@ -1,7 +1,8 @@
-import "./App.css";
+import './styles/global.css';
+import RestaurantHeader from './components/RestaurantHeader';
 
 function App() {
-  return <h1>Self-Paced React</h1>;
+  return <RestaurantHeader />;
 }
 
 export default App;
