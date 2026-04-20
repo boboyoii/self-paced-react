@@ -1,10 +1,10 @@
 import { CATEGORY } from '../constants/category';
 
-function RestaurantItem({ category, name, description }) {
+function RestaurantItem({ id = { id }, category, name, description }) {
   const currentCategory = CATEGORY[category];
 
   return (
-    <li className="restaurant">
+    <li className="restaurant" id={`restaurant-${id}`}>
       <div className="restaurant__category">
         <img
           src={currentCategory.ICON}

@@ -9,6 +9,7 @@ function RestaurantList({ restaurants }) {
           return (
             <RestaurantItem
               key={id}
+              id={id}
               category={category}
               name={name}
               description={description}
