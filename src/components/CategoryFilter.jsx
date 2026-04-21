@@ -1,19 +1,19 @@
 import '../styles/category.css';
 
 function CategoryFilter({ category, onChangeCategory }) {
-  console.log(category);
+  const handleCategoryChange = (e) => {
+    onChangeCategory(e.target.value);
+  };
+
   return (
-    <section
-      className="restaurant-filter-container"
-      onChange={(e) => {
-        onChangeCategory(e.target.value);
-      }}
-    >
+    <section className="restaurant-filter-container">
       <select
         name="category"
         id="category-filter"
         className="restaurant-filter"
         aria-label="음식점 카테고리 필터"
+        value={category}
+        onChange={handleCategoryChange}
       >
         <option value="전체">전체</option>
         <option value="한식">한식</option>

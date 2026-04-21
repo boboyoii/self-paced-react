@@ -6,10 +6,10 @@ import koreanIcon from '../assets/category-korean.png';
 import westernIcon from '../assets/category-western.png';
 
 export const CATEGORY = {
-  KOREAN: { LABEL: '한식', ICON: koreanIcon },
-  CHINESE: { LABEL: '중식', ICON: chineseIcon },
-  JAPANESE: { LABEL: '일식', ICON: japaneseIcon },
-  WESTERN: { LABEL: '양식', ICON: westernIcon },
-  ASIAN: { LABEL: '아시안', ICON: asianIcon },
-  ETC: { LABEL: '기타', ICON: etcIcon },
+  한식: { LABEL: '한식', ICON: koreanIcon },
+  중식: { LABEL: '중식', ICON: chineseIcon },
+  일식: { LABEL: '일식', ICON: japaneseIcon },
+  양식: { LABEL: '양식', ICON: westernIcon },
+  아시안: { LABEL: '아시안', ICON: asianIcon },
+  기타: { LABEL: '기타', ICON: etcIcon },
 };
