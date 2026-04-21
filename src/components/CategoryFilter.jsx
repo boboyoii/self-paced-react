@@ -1,8 +1,14 @@
 import '../styles/category.css';
 
-function CategoryFilter() {
+function CategoryFilter({ category, onChangeCategory }) {
+  console.log(category);
   return (
-    <section className="restaurant-filter-container">
+    <section
+      className="restaurant-filter-container"
+      onChange={(e) => {
+        onChangeCategory(e.target.value);
+      }}
+    >
       <select
         name="category"
         id="category-filter"
