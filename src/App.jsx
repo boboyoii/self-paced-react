@@ -3,9 +3,8 @@ import './styles/modal.css';
 import RestaurantHeader from './components/RestaurantHeader';
 import CategoryFilter from './components/CategoryFilter';
 import RestaurantList from './components/RestaurantList';
-import RestaurantAddModal from './components/RestaurantAddModal';
 import RestaurantInfoModal from './components/RestaurantInfoModal';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import restaurants from './data/restaurants';
 
 function App() {
@@ -15,16 +14,36 @@ function App() {
       ? restaurants
       : restaurants.filter((restaurant) => restaurant.category === category);
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [viewId, setViewId] = useState(null);
+  const [restaurantDetail, setRestaurantDetail] = useState({});
+
+  useEffect(() => {
+    const isModalOpen = viewId !== null;
+    if (isModalOpen) {
+      const detail = restaurants.find((restaurant) => restaurant.id === viewId);
+      setRestaurantDetail(detail);
+    }
+    setIsModalOpen(isModalOpen);
+  }, [viewId]);
+
   return (
     <>
       <RestaurantHeader />
       <main>
         <CategoryFilter category={category} onChangeCategory={setCategory} />
-        <RestaurantList restaurants={filteredRestaurants} />
+        <RestaurantList
+          restaurants={filteredRestaurants}
+          setViewId={setViewId}
+        />
       </main>
       <aside>
-        <RestaurantInfoModal />
-        <RestaurantAddModal />
+        {isModalOpen && (
+          <RestaurantInfoModal
+            restaurantDetail={restaurantDetail}
+            setViewId={setViewId}
+          />
+        )}
       </aside>
     </>
   );

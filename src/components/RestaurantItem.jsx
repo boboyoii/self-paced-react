@@ -4,7 +4,7 @@ function RestaurantItem({ id = { id }, category, name, description }) {
   const currentCategory = CATEGORY[category];
 
   return (
-    <li className="restaurant" id={`restaurant-${id}`}>
+    <li className="restaurant" data-id={id}>
       <div className="restaurant__category">
         <img
           src={currentCategory.ICON}
