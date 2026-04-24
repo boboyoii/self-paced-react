@@ -1,25 +1,16 @@
 import '../styles/list.css';
 import RestaurantItem from './RestaurantItem';
 
-function RestaurantList({ restaurants, setViewId }) {
-  const clickItem = (e) => {
-    const li = e.target.closest('li');
-    if (!li) return;
-
-    setViewId(li.dataset.id);
-  };
-
+function RestaurantList({ restaurants, onClickItem }) {
   return (
     <section className="restaurant-list-container">
-      <ul className="restaurant-list" onClick={clickItem}>
-        {restaurants.map(({ id, category, name, description }) => {
+      <ul className="restaurant-list">
+        {restaurants.map((restaurant) => {
           return (
             <RestaurantItem
-              key={id}
-              id={id}
-              category={category}
-              name={name}
-              description={description}
+              key={restaurant.id}
+              restaurant={restaurant}
+              onClickItem={onClickItem}
             />
           );
         })}

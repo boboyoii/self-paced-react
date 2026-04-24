@@ -4,7 +4,7 @@ import RestaurantHeader from './components/RestaurantHeader';
 import CategoryFilter from './components/CategoryFilter';
 import RestaurantList from './components/RestaurantList';
 import RestaurantInfoModal from './components/RestaurantInfoModal';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import restaurants from './data/restaurants';
 
 function App() {
@@ -14,18 +14,17 @@ function App() {
       ? restaurants
       : restaurants.filter((restaurant) => restaurant.category === category);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [viewId, setViewId] = useState(null);
-  const [restaurantDetail, setRestaurantDetail] = useState({});
+  const [isDetailModalOpen, setDetailModalOpen] = useState(false);
+  const [selectedRestaurant, setSelectedRestaurant] = useState(null);
 
-  useEffect(() => {
-    const isModalOpen = viewId !== null;
-    if (isModalOpen) {
-      const detail = restaurants.find((restaurant) => restaurant.id === viewId);
-      setRestaurantDetail(detail);
-    }
-    setIsModalOpen(isModalOpen);
-  }, [viewId]);
+  const openDetailModal = (restaurant) => {
+    setSelectedRestaurant(restaurant);
+    setDetailModalOpen(true);
+  };
+  const closeDetailModal = () => {
+    setSelectedRestaurant(null);
+    setDetailModalOpen(false);
+  };
 
   return (
     <>
@@ -34,14 +33,14 @@ function App() {
         <CategoryFilter category={category} onChangeCategory={setCategory} />
         <RestaurantList
           restaurants={filteredRestaurants}
-          setViewId={setViewId}
+          onClickItem={openDetailModal}
         />
       </main>
       <aside>
-        {isModalOpen && (
+        {isDetailModalOpen && (
           <RestaurantInfoModal
-            restaurantDetail={restaurantDetail}
-            setViewId={setViewId}
+            restaurant={selectedRestaurant}
+            onClose={closeDetailModal}
           />
         )}
       </aside>

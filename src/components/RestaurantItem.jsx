@@ -1,10 +1,13 @@
 import { CATEGORY } from '../constants/category';
 
-function RestaurantItem({ id = { id }, category, name, description }) {
-  const currentCategory = CATEGORY[category];
+function RestaurantItem({ restaurant, onClickItem }) {
+  const currentCategory = CATEGORY[restaurant.category];
+  const handleClick = () => {
+    onClickItem(restaurant);
+  };
 
   return (
-    <li className="restaurant" data-id={id}>
+    <li className="restaurant" onClick={handleClick}>
       <div className="restaurant__category">
         <img
           src={currentCategory.ICON}
@@ -13,8 +16,10 @@ function RestaurantItem({ id = { id }, category, name, description }) {
         />
       </div>
       <div className="restaurant__info">
-        <h3 className="restaurant__name text-subtitle">{name}</h3>
-        <p className="restaurant__description text-body">{description}</p>
+        <h3 className="restaurant__name text-subtitle">{restaurant.name}</h3>
+        <p className="restaurant__description text-body">
+          {restaurant.description}
+        </p>
       </div>
     </li>
   );
