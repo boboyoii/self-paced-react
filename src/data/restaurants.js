@@ -1,4 +1,4 @@
-const restaurants = [
+const initialRestaurants = [
   {
     id: 'a01',
     name: '피양콩할마니',
@@ -40,4 +40,4 @@ const restaurants = [
   },
 ];
 
-export default restaurants;
+export default initialRestaurants;

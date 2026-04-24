@@ -6,9 +6,10 @@ import RestaurantList from './components/RestaurantList';
 import RestaurantInfoModal from './components/RestaurantInfoModal';
 import RestaurantAddModal from './components/RestaurantAddModal';
 import { useState } from 'react';
-import restaurants from './data/restaurants';
+import initialRestaurants from './data/restaurants';
 
 function App() {
+  const [restaurants, setRestaurants] = useState(initialRestaurants);
   const [category, setCategory] = useState('전체');
   const filteredRestaurants =
     category === '전체'
@@ -28,14 +29,12 @@ function App() {
   };
 
   const [isAddModalOpen, setAddModalOpen] = useState(false);
-  const [AddedRestaurant, setAddedRestaurant] = useState(null);
 
   const openAddModal = () => setAddModalOpen(true);
+  const closeAddModal = () => setAddModalOpen(false);
 
-  const AddRestaurant = (restaurant) => {
-    restaurants.push(restaurant);
-    setAddModalOpen(false);
-  };
+  const addRestaurant = (restaurant) =>
+    setRestaurants((prevRestaurants) => [...prevRestaurants, restaurant]);
 
   return (
     <>
@@ -55,7 +54,10 @@ function App() {
           />
         )}
         {isAddModalOpen && (
-          <RestaurantAddModal onSubmitRestaurant={AddRestaurant} />
+          <RestaurantAddModal
+            onClose={closeAddModal}
+            onSubmit={addRestaurant}
+          />
         )}
       </aside>
     </>

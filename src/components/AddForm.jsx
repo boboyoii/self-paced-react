@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ModalButton from './ModalButton';
 
-function AddForm({ onSubmitRestaurant }) {
+function AddForm({ onClose, onSubmit }) {
   const [category, setCategory] = useState('');
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -9,14 +9,13 @@ function AddForm({ onSubmitRestaurant }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const restaurant = {
+    onSubmit({
       id: Date.now(),
-      name: name,
-      description: description,
-      category: category,
-    };
-
-    onSubmitRestaurant(restaurant);
+      name,
+      description,
+      category,
+    });
+    onClose();
   };
 
   return (
@@ -28,10 +27,11 @@ function AddForm({ onSubmitRestaurant }) {
         <select
           name="category"
           id="category"
+          required
+          value={category}
           onChange={(e) => {
             setCategory(e.target.value);
           }}
-          required
         >
           <option value="">선택해 주세요</option>
           <option value="한식">한식</option>
@@ -51,8 +51,9 @@ function AddForm({ onSubmitRestaurant }) {
           type="text"
           name="name"
           id="name"
-          onChange={(e) => setName(e.target.value)}
           required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
         />
       </div>
 
@@ -65,6 +66,7 @@ function AddForm({ onSubmitRestaurant }) {
           id="description"
           cols="30"
           rows="5"
+          value={description}
           onChange={(e) => setDescription(e.target.value)}
         ></textarea>
         <span className="help-text text-caption">
