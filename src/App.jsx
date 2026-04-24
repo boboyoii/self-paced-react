@@ -4,6 +4,7 @@ import RestaurantHeader from './components/RestaurantHeader';
 import CategoryFilter from './components/CategoryFilter';
 import RestaurantList from './components/RestaurantList';
 import RestaurantInfoModal from './components/RestaurantInfoModal';
+import RestaurantAddModal from './components/RestaurantAddModal';
 import { useState } from 'react';
 import restaurants from './data/restaurants';
 
@@ -26,9 +27,19 @@ function App() {
     setDetailModalOpen(false);
   };
 
+  const [isAddModalOpen, setAddModalOpen] = useState(false);
+  const [AddedRestaurant, setAddedRestaurant] = useState(null);
+
+  const openAddModal = () => setAddModalOpen(true);
+
+  const AddRestaurant = (restaurant) => {
+    restaurants.push(restaurant);
+    setAddModalOpen(false);
+  };
+
   return (
     <>
-      <RestaurantHeader />
+      <RestaurantHeader onClickAddBtn={openAddModal} />
       <main>
         <CategoryFilter category={category} onChangeCategory={setCategory} />
         <RestaurantList
@@ -42,6 +53,9 @@ function App() {
             restaurant={selectedRestaurant}
             onClose={closeDetailModal}
           />
+        )}
+        {isAddModalOpen && (
+          <RestaurantAddModal onSubmitRestaurant={AddRestaurant} />
         )}
       </aside>
     </>
